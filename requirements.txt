@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pillow
+pytesseract
+deepface
+tf-keras
+python-multipart
