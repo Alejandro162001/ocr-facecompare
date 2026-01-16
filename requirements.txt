@@ -5,3 +5,4 @@ pytesseract
 deepface
 tf-keras
 python-multipart
+face_recognition
