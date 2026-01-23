@@ -1,6 +1,12 @@
 # Dockerfile para API de reconocimiento OCR y facial
 FROM python:3.12-slim
 
+# Variables de entorno para evitar problemas con PaddleOCR
+ENV NUMEXPR_MAX_THREADS=1
+ENV OMP_NUM_THREADS=1
+ENV OPENBLAS_NUM_THREADS=1
+ENV MKL_NUM_THREADS=1
+
 WORKDIR /app
 
 #  dependencias del sistema necesarias
@@ -12,11 +18,14 @@ RUN apt-get update && \
     liblapack-dev \
     libx11-dev \
     libgtk-3-dev \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender-dev \
+    libgomp1 \
     libtesseract-dev \
     tesseract-ocr \
     tesseract-ocr-spa \
-    libleptonica-dev \
-    pkg-config \
     git \
     ffmpeg \
     && rm -rf /var/lib/apt/lists/*
